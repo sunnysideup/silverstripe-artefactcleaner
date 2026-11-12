@@ -9,6 +9,7 @@ use SilverStripe\PolyExecution\PolyOutput;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
+use SilverStripe\Control\Director;
 
 /**
  * SilverStripe task that deletes unused Tables, Columns and Indexes.
@@ -31,6 +32,12 @@ class ArtefactCleanTask extends BuildTask
     {
         $this->output = $output;
         $dropping = (bool)$input->getOption('dropping');
+        if ($dropping && ! Director::is_cli()) {
+            $output->writeln('This task can only be run on the command line.');
+
+            return Command::FAILURE;
+        }
+
         $this->if_exists = $input->getOption('ifexists') ? self::IFEXISTS : '';
         $artefacts = $this->artefacts();
         if ($artefacts === []) {
