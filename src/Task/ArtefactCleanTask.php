@@ -77,9 +77,6 @@ class ArtefactCleanTask extends BuildTask
         return Command::SUCCESS;
     }
 
-    /**
-     * @return array
-     */
     private function artefacts(): array
     {
         $oldSchema = [];
